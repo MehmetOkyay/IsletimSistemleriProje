@@ -1,0 +1,115 @@
+Tampon A: 5, Tampon B: 5, süre: 60 sn, kilitli mod: 1
+  P1   üretici   koyar: A  süre: 10 ms
+  P2   üretici   koyar: A  süre: 10 ms
+  P3   üretici   koyar: B  süre: 10 ms
+  P4   üretici   koyar: B  süre: 10 ms
+  C1   tüketici  alır: A  koyar: B  süre: 10 ms
+  C2   tüketici  alır: B  koyar: A  süre: 10 ms
+  C3   tüketici  alır: A  süre: 10 ms
+  C4   tüketici  alır: B  süre: 10 ms
+  C5   tüketici  alır: A  koyar: B  süre: 10 ms
+[    0.000] C1, A tampon kilidini aldı
+[    0.000] C1 bekliyor, A tamponu boş
+[    0.000] C2, B tampon kilidini aldı
+[    0.000] C2 bekliyor, B tamponu boş
+[    0.000] C4, B tampon kilidini aldı
+[    0.000] C4 bekliyor, B tamponu boş
+[    0.000] C3, A tampon kilidini aldı
+[    0.000] C3 bekliyor, A tamponu boş
+[    0.000] C5, A tampon kilidini aldı
+[    0.000] C5 bekliyor, A tamponu boş
+[    0.010] P2, A tampon kilidini aldı
+[    0.010] P2 üretti: 23, tampon A (1/5)
+[    0.010] P2, A tampon kilidini bıraktı
+[    0.010] P3, B tampon kilidini aldı
+[    0.010] P3 üretti: 253, tampon B (1/5)
+[    0.010] C1 tüketti: 23, tampon A (0/5)
+[    0.010] C1, A tampon kilidini bıraktı
+[    0.010] P3, B tampon kilidini bıraktı
+[    0.010] P1, A tampon kilidini aldı
+[    0.010] P1 üretti: 193, tampon A (1/5)
+[    0.010] P4, B tampon kilidini aldı
+[    0.010] P4 üretti: 83, tampon B (2/5)
+[    0.010] P1, A tampon kilidini bıraktı
+[    0.010] P4, B tampon kilidini bıraktı
+[    0.010] C2 tüketti: 253, tampon B (1/5)
+[    0.010] C2, B tampon kilidini bıraktı
+[    0.010] C3 tüketti: 193, tampon A (0/5)
+[    0.010] C3, A tampon kilidini bıraktı
+[    0.010] C4 tüketti: 83, tampon B (0/5)
+[    0.010] C4, B tampon kilidini bıraktı
+[    0.020] P3, B tampon kilidini aldı
+[    0.020] P3 üretti: 522, tampon B (1/5)
+[    0.020] P3, B tampon kilidini bıraktı
+[    0.020] P2, A tampon kilidini aldı
+[    0.020] P2 üretti: 693, tampon A (1/5)
+[    0.020] P4, B tampon kilidini aldı
+[    0.020] P4 üretti: 326, tampon B (2/5)
+[    0.020] P4, B tampon kilidini bıraktı
+[    0.020] P2, A tampon kilidini bıraktı
+[    0.020] C5 tüketti: 693, tampon A (0/5)
+[    0.020] C5, A tampon kilidini bıraktı
+[    0.020] C1, A taşıma kilidini aldı
+[    0.020] C3, A tampon kilidini aldı
+[    0.020] C3 bekliyor, A tamponu boş
+[    0.020] P1, A tampon kilidini aldı
+[    0.020] P1 üretti: 217, tampon A (1/5)
+[    0.020] P1, A tampon kilidini bıraktı
+[    0.020] C2, B taşıma kilidini aldı
+[    0.020] C3 tüketti: 217, tampon A (0/5)
+[    0.020] C3, A tampon kilidini bıraktı
+[    0.020] C4, B tampon kilidini aldı
+[    0.020] C4 tüketti: 522, tampon B (1/5)
+[    0.020] C4, B tampon kilidini bıraktı
+[    0.023] C2, A taşıma kilidini bekliyor
+[    0.023] C1, B taşıma kilidini bekliyor
+[    0.030] C5, A taşıma kilidini bekliyor
+[    0.030] C4, B tampon kilidini aldı
+[    0.030] C4 tüketti: 326, tampon B (0/5)
+[    0.031] C4, B tampon kilidini bıraktı
+[    0.031] C3, A tampon kilidini aldı
+[    0.031] C3 bekliyor, A tamponu boş
+[    0.031] P3, B tampon kilidini aldı
+[    0.031] P3 üretti: 68, tampon B (1/5)
+[    0.031] P3, B tampon kilidini bıraktı
+[    0.031] P2, A tampon kilidini aldı
+[    0.031] P2 üretti: 994, tampon A (1/5)
+[    0.031] P2, A tampon kilidini bıraktı
+[    0.031] C3 tüketti: 994, tampon A (0/5)
+[    0.031] C3, A tampon kilidini bıraktı
+[    0.031] P4, B tampon kilidini aldı
+[    0.031] P4 üretti: 494, tampon B (2/5)
+[    0.031] P4, B tampon kilidini bıraktı
+[    0.031] P1, A tampon kilidini aldı
+[    0.031] P1 üretti: 992, tampon A (1/5)
+[    0.031] P1, A tampon kilidini bıraktı
+[    0.041] P4, B tampon kilidini aldı
+[    0.041] P4 üretti: 925, tampon B (3/5)
+[    0.041] P4, B tampon kilidini bıraktı
+[    0.041] C3, A tampon kilidini aldı
+[    0.041] C3 tüketti: 992, tampon A (0/5)
+
+(aradaki satırlar kısaltıldı)
+
+SONUÇLAR
+ad    koyulan   alinan    birakilan bloke(ms)     ort bloke(ms)
+P1    3265      0         0         26990.1       12.58
+P2    3246      0         0         27176.4       12.69
+P3    2709      0         0         32607.4       17.98
+P4    2653      0         0         33178.7       18.17
+C1    583       584       0         52873.7       46.46
+C2    457       458       0         51903.9       55.57
+C3    0         5930      0         10.1          3.38
+C4    0         5930      0         10.1          10.13
+C5    448       449       0         52627.9       51.24
+Tampon A: giren 6968, çıkan 6963, sonda kalan 5, ortalama bekleme 43.01 ms
+Tampon B: giren 6393, çıkan 6388, sonda kalan 5, ortalama bekleme 46.89 ms
+Çalışma süresi: 60.0 sn
+Toplam koyulan: 13361, toplam alınan: 13351, bırakılan: 0
+Verim: 222.5 öğe/sn
+Ortalama tamponda bekleme: 44.86 ms
+Toplam bloke süresi: 277378.3 ms, ortalama bloke: 25.15 ms
+İş parçacığı başına bloke oranı: %51.4
+CPU kullanımı: %1.5
+Kilit çekişmesi: 1611
+Kilitlenme sayısı: 557 (dakikada 557.0)

@@ -1,0 +1,63 @@
+Tampon A: 22, Tampon B: 12, süre: 20 sn, kilitli mod: 0
+  P1   üretici   koyar: A  süre: 2 ms
+  P2   üretici   koyar: A  süre: 3 ms
+  P3   üretici   koyar: B  süre: 2 ms
+  C1   tüketici  alır: A  süre: 2 ms
+  C2   tüketici  alır: B  süre: 3 ms
+  C3   tüketici  alır: B  koyar: A  süre: 10 ms
+[    0.000] C1, A tampon kilidini aldı
+[    0.000] C1 bekliyor, A tamponu boş
+[    0.000] C2, B tampon kilidini aldı
+[    0.000] C2 bekliyor, B tamponu boş
+[    0.000] C3, B tampon kilidini aldı
+[    0.000] C3 bekliyor, B tamponu boş
+[    0.002] P1, A tampon kilidini aldı
+[    0.002] P1 üretti: 193, tampon A (1/22)
+[    0.002] P3, B tampon kilidini aldı
+[    0.002] P3 üretti: 253, tampon B (1/12)
+[    0.002] P3, B tampon kilidini bıraktı
+[    0.002] P1, A tampon kilidini bıraktı
+[    0.002] C1 tüketti: 193, tampon A (0/22)
+[    0.002] C1, A tampon kilidini bıraktı
+[    0.002] C2 tüketti: 253, tampon B (0/12)
+[    0.002] C2, B tampon kilidini bıraktı
+[    0.003] P2, A tampon kilidini aldı
+[    0.003] P2 üretti: 23, tampon A (1/22)
+[    0.003] P2, A tampon kilidini bıraktı
+[    0.004] C1, A tampon kilidini aldı
+[    0.004] C1 tüketti: 23, tampon A (0/22)
+[    0.004] C1, A tampon kilidini bıraktı
+[    0.004] P3, B tampon kilidini aldı
+[    0.004] P3 üretti: 522, tampon B (1/12)
+[    0.004] P1, A tampon kilidini aldı
+[    0.004] P3, B tampon kilidini bıraktı
+[    0.004] P1 üretti: 217, tampon A (1/22)
+[    0.004] P1, A tampon kilidini bıraktı
+[    0.004] C3 tüketti: 522, tampon B (0/12)
+[    0.004] C3, B tampon kilidini bıraktı
+[    0.005] C2, B tampon kilidini aldı
+[    0.005] C2 bekliyor, B tamponu boş
+[    0.006] P2, A tampon kilidini aldı
+[    0.006] P2 üretti: 693, tampon A (2/22)
+[    0.006] P2, A tampon kilidini bıraktı
+[    0.006] C1, A tampon kilidini aldı
+[    0.006] C1 tüketti: 217, tampon A (1/22)
+[    0.006] C1, A tampon kilidini bıraktı
+[    0.006] P1, A tampon kilidini aldı
+[    0.006] P1 üretti: 992, tampon A (2/22)
+[    0.006] P1, A tampon kilidini bıraktı
+[    0.006] P3, B tampon kilidini aldı
+[    0.006] P3 üretti: 68, tampon B (1/12)
+[    0.006] P3, B tampon kilidini bıraktı
+[    0.006] C2 tüketti: 68, tampon B (0/12)
+[    0.006] C2, B tampon kilidini bıraktı
+[    0.008] C1, A tampon kilidini aldı
+[    0.008] C1 tüketti: 693, tampon A (1/22)
+[    0.008] C1, A tampon kilidini bıraktı
+[    0.009] P3, B tampon kilidini aldı
+[    0.009] P3 üretti: 305, tampon B (1/12)
+[    0.009] P3, B tampon kilidini bıraktı
+[    0.009] P1, A tampon kilidini aldı
+
+(aradaki satırlar kısaltıldı)
+

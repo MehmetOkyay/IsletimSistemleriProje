@@ -1,0 +1,131 @@
+DENEY 1
+SONUÇLAR
+ad    koyulan   alinan    birakilan bloke(ms)     ort bloke(ms)
+P1    5933      0         0         0.0           0.00
+P2    5933      0         0         0.0           0.00
+C1    0         5933      0         50.3          0.04
+C2    0         5933      0         51.3          0.04
+Tampon A: giren 11866, çıkan 11866, sonda kalan 0, ortalama bekleme 0.03 ms
+Çalışma süresi: 60.0 sn
+Toplam koyulan: 11866, toplam alınan: 11866, bırakılan: 0
+Verim: 197.8 öğe/sn
+Ortalama tamponda bekleme: 0.03 ms
+Toplam bloke süresi: 101.6 ms, ortalama bloke: 0.04 ms
+İş parçacığı başına bloke oranı: %0.0
+CPU kullanımı: %0.8
+Kilit çekişmesi: 0
+Kilitlenme sayısı: 0 (dakikada 0.0)
+
+DENEY 2
+SONUÇLAR
+ad    koyulan   alinan    birakilan bloke(ms)     ort bloke(ms)
+P1    5919      0         0         0.0           0.00
+P2    5919      0         0         0.0           0.00
+P3    5919      0         0         0.0           0.00
+P4    5919      0         0         0.0           0.00
+P5    5919      0         0         0.0           0.00
+P6    5919      0         0         0.0           0.00
+P7    5919      0         0         0.0           0.00
+P8    5919      0         0         0.0           0.00
+P9    5919      0         0         0.0           0.00
+P10   5919      0         0         0.0           0.00
+C1    0         5919      0         109.2         0.09
+C2    0         5919      0         103.9         0.08
+C3    0         5919      0         109.4         0.08
+C4    0         5919      0         108.0         0.08
+C5    0         5919      0         108.0         0.08
+C6    0         5919      0         105.9         0.08
+C7    0         5919      0         106.1         0.08
+C8    0         5919      0         107.6         0.08
+C9    0         5919      0         106.2         0.08
+C10   0         5919      0         109.6         0.08
+Tampon A: giren 59190, çıkan 59190, sonda kalan 0, ortalama bekleme 0.03 ms
+Çalışma süresi: 60.0 sn
+Toplam koyulan: 59190, toplam alınan: 59190, bırakılan: 0
+Verim: 986.5 öğe/sn
+Ortalama tamponda bekleme: 0.03 ms
+Toplam bloke süresi: 1074.0 ms, ortalama bloke: 0.08 ms
+İş parçacığı başına bloke oranı: %0.1
+CPU kullanımı: %2.8
+Kilit çekişmesi: 0
+Kilitlenme sayısı: 0 (dakikada 0.0)
+
+DENEY 3
+SONUÇLAR
+ad    koyulan   alinan    birakilan bloke(ms)     ort bloke(ms)
+P1    3265      0         0         26990.1       12.58
+P2    3246      0         0         27176.4       12.69
+P3    2709      0         0         32607.4       17.98
+P4    2653      0         0         33178.7       18.17
+C1    583       584       0         52873.7       46.46
+C2    457       458       0         51903.9       55.57
+C3    0         5930      0         10.1          3.38
+C4    0         5930      0         10.1          10.13
+C5    448       449       0         52627.9       51.24
+Tampon A: giren 6968, çıkan 6963, sonda kalan 5, ortalama bekleme 43.01 ms
+Tampon B: giren 6393, çıkan 6388, sonda kalan 5, ortalama bekleme 46.89 ms
+Çalışma süresi: 60.0 sn
+Toplam koyulan: 13361, toplam alınan: 13351, bırakılan: 0
+Verim: 222.5 öğe/sn
+Ortalama tamponda bekleme: 44.86 ms
+Toplam bloke süresi: 277378.3 ms, ortalama bloke: 25.15 ms
+İş parçacığı başına bloke oranı: %51.4
+CPU kullanımı: %1.5
+Kilit çekişmesi: 1611
+Kilitlenme sayısı: 557 (dakikada 557.0)
+
+DENEY 4
+SONUÇLAR
+ad    koyulan   alinan    birakilan bloke(ms)     ort bloke(ms)
+P1    1197      0         0         0.0           0.00
+P2    1197      0         0         0.0           0.00
+P3    1197      0         0         0.0           0.00
+P4    1197      0         0         0.0           0.00
+C1    0         521       0         54733.6       104.85
+C2    0         465       0         55304.2       118.93
+C3    0         275       0         57225.6       208.09
+C4    0         373       0         56233.0       150.76
+C5    0         411       0         55841.9       135.54
+C6    0         537       0         54577.8       101.63
+C7    0         745       0         52467.5       70.33
+C8    0         560       0         54339.4       96.86
+C9    0         377       0         56187.6       148.64
+C10   0         524       0         54702.1       104.19
+Tampon A: giren 4788, çıkan 4788, sonda kalan 0, ortalama bekleme 0.04 ms
+Çalışma süresi: 60.0 sn
+Toplam koyulan: 4788, toplam alınan: 4788, bırakılan: 0
+Verim: 79.8 öğe/sn
+Ortalama tamponda bekleme: 0.04 ms
+Toplam bloke süresi: 551612.8 ms, ortalama bloke: 115.06 ms
+İş parçacığı başına bloke oranı: %65.7
+CPU kullanımı: %0.9
+Kilit çekişmesi: 0
+Kilitlenme sayısı: 0 (dakikada 0.0)
+
+DENEY 5
+SONUÇLAR
+ad    koyulan   alinan    birakilan bloke(ms)     ort bloke(ms)
+P1    599       0         0         0.0           0.00
+P2    599       0         0         0.0           0.00
+C1    1135      1136      0         48509.4       42.70
+C2    1257      1257      0         47282.9       37.59
+C3    272       272       0         57248.7       209.70
+C4    500       500       0         54940.8       109.66
+C5    403       403       0         55920.0       138.42
+C6    458       458       0         55363.6       120.62
+C7    288       288       0         57086.3       197.53
+C8    471       471       0         55232.1       117.02
+C9    0         627       0         53672.1       85.47
+C10   0         570       0         54246.2       95.00
+Tampon A: giren 3590, çıkan 3590, sonda kalan 0, ortalama bekleme 0.03 ms
+Tampon B: giren 2392, çıkan 2392, sonda kalan 0, ortalama bekleme 0.03 ms
+Çalışma süresi: 60.0 sn
+Toplam koyulan: 5982, toplam alınan: 5982, bırakılan: 0
+Verim: 99.7 öğe/sn
+Ortalama tamponda bekleme: 0.03 ms
+Toplam bloke süresi: 539502.0 ms, ortalama bloke: 90.05 ms
+İş parçacığı başına bloke oranı: %74.9
+CPU kullanımı: %1.1
+Kilit çekişmesi: 0
+Kilitlenme sayısı: 0 (dakikada 0.0)
+
