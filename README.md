@@ -1,6 +1,13 @@
-# Üretici Tüketici Sistemi
+# İşletim Sistemleri Projesi
 
-İşletim Sistemleri dersi projesi. Şimdilik ayar okuyucu ve tampon kısmı hazır.
+C ve pthread ile üretici tüketici uygulaması.
+
+Derlemek için:
 
     make
+
+Çalıştırmak için:
+
     ./sim configs/ornek.txt
+
+
