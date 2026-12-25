@@ -1,4 +1,4 @@
-# İşletim Sistemleri Projesi
+# İşletim Sistemleri Projesi #
 
 C ve pthread ile üretici tüketici uygulaması.
 
