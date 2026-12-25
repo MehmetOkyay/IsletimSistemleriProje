@@ -1,0 +1,163 @@
+#include <stdio.h>
+#include <string.h>
+#include "system.h"
+#include "isler.h"
+#include "common/utils.h"
+
+#define KONTROL_MS 50
+
+static int devam_edebilir(int i, const int *ilerler)
+{
+    IsParcacigi *ip = &sis.is[i];
+    int h = ip->hedef;
+
+    if (ip->durum == CALISIYOR)
+        return 1;
+
+    if (ip->durum == KILIT_BEKLIYOR) {
+        int s = sis.kilit_sahibi[h];
+        return s < 0 || ilerler[s];
+    }
+
+    if (ip->durum == DOLU_BEKLIYOR) {
+        if (sis.adet_kopya[h] < sis.tampon[h].boyut)
+            return 1;
+        for (int j = 0; j < sis.is_sayisi; j++)
+            if (sis.is[j].giris == h && ilerler[j])
+                return 1;
+        return 0;
+    }
+
+    if (sis.adet_kopya[h] > 0)
+        return 1;
+    for (int j = 0; j < sis.is_sayisi; j++)
+        if (sis.is[j].cikis == h && ilerler[j])
+            return 1;
+    return 0;
+}
+
+static void dongu_yazdir(int ilk)
+{
+    int gorulen[MAX_IS] = {0};
+    char yazi[512] = "";
+    int i = ilk;
+
+    while (i >= 0 && !gorulen[i] && sis.is[i].durum == KILIT_BEKLIYOR) {
+        gorulen[i] = 1;
+        strncat(yazi, sis.is[i].ad, sizeof(yazi) - strlen(yazi) - 1);
+        strncat(yazi, ", ", sizeof(yazi) - strlen(yazi) - 1);
+        i = sis.kilit_sahibi[sis.is[i].hedef];
+    }
+    if (i >= 0 && gorulen[i]) {
+        strncat(yazi, sis.is[i].ad, sizeof(yazi) - strlen(yazi) - 1);
+        kaydet("döngüsel bekleme zinciri: %s", yazi);
+    }
+}
+
+static void bekleyeni_yazdir(int i)
+{
+    IsParcacigi *ip = &sis.is[i];
+    char t = 'A' + ip->hedef;
+
+    if (ip->durum == KILIT_BEKLIYOR) {
+        int s = sis.kilit_sahibi[ip->hedef];
+        kaydet("  %s, %c kilidini bekliyor, kilit şu an %s elinde",
+               ip->ad, t, s >= 0 ? sis.is[s].ad : "kimsenin");
+    } else if (ip->durum == DOLU_BEKLIYOR) {
+        kaydet("  %s, dolu olan %c tamponunda yer bekliyor", ip->ad, t);
+    } else {
+        kaydet("  %s, boş olan %c tamponunda veri bekliyor", ip->ad, t);
+    }
+}
+
+void *kilitlenme_izle(void *arg)
+{
+    (void)arg;
+    long onceki[MAX_IS];
+    long bildirilen[MAX_IS];
+    double son_ozet = 0;
+
+    for (int i = 0; i < MAX_IS; i++)
+        onceki[i] = bildirilen[i] = -1;
+
+    while (!atomic_load(&sis.dur)) {
+        uyu_ms(KONTROL_MS);
+
+        pthread_mutex_lock(&sis.durum_kilidi);
+
+        int ilerler[MAX_IS] = {0};
+        int degisti = 1;
+        while (degisti) {
+            degisti = 0;
+            for (int i = 0; i < sis.is_sayisi; i++) {
+                if (!ilerler[i] && devam_edebilir(i, ilerler)) {
+                    ilerler[i] = 1;
+                    degisti = 1;
+                }
+            }
+        }
+
+        int takilan[MAX_IS];
+        int n = 0;
+        int yeni = 0;
+        int bloke = 0;
+        for (int i = 0; i < sis.is_sayisi; i++) {
+            if (sis.is[i].durum != CALISIYOR)
+                bloke++;
+            if (ilerler[i]) {
+                onceki[i] = -1;
+                continue;
+            }
+            if (onceki[i] == sis.is[i].bekleme_no) {
+                takilan[n++] = i;
+                if (bildirilen[i] != sis.is[i].bekleme_no)
+                    yeni = 1;
+            }
+            onceki[i] = sis.is[i].bekleme_no;
+        }
+
+        for (int k = 0; k < n; k++)
+            if (sis.is[takilan[k]].kurban)
+                yeni = 0;
+
+        if (yeni) {
+            int kurban = -1;
+
+            sis.kilitlenme_sayisi++;
+            kaydet("KİLİTLENME TESPİT EDİLDİ, takılan iş parçacığı sayısı: %d", n);
+
+            for (int k = 0; k < n; k++) {
+                int i = takilan[k];
+                bildirilen[i] = sis.is[i].bekleme_no;
+                bekleyeni_yazdir(i);
+
+                if (sis.is[i].durum == KILIT_BEKLIYOR &&
+                    sis.kilit_sahibi[sis.is[i].giris] == i)
+                    kurban = i;
+                else if (kurban < 0 && sis.is[i].durum == DOLU_BEKLIYOR)
+                    kurban = i;
+            }
+
+            for (int k = 0; k < n; k++) {
+                if (sis.is[takilan[k]].durum == KILIT_BEKLIYOR) {
+                    dongu_yazdir(takilan[k]);
+                    break;
+                }
+            }
+
+            if (kurban >= 0) {
+                sis.is[kurban].kurban = 1;
+                kaydet("çözüm için kurban seçildi: %s", sis.is[kurban].ad);
+            }
+        }
+
+        if (zaman_ms() - son_ozet >= 5000) {
+            son_ozet = zaman_ms();
+            kaydet("izleme: bloke iş parçacığı %d, kilit çekişmesi %ld, kilitlenme %ld",
+                   bloke, sis.cekisme_sayisi, sis.kilitlenme_sayisi);
+        }
+
+        pthread_mutex_unlock(&sis.durum_kilidi);
+    }
+    return NULL;
+}
