@@ -4,6 +4,7 @@
 #include "isler.h"
 #include "common/utils.h"
 
+// üretici belli aralıklarla sayı üretip tampona koyar
 void *uretici(void *arg)
 {
     IsParcacigi *ip = arg;

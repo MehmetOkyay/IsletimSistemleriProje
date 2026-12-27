@@ -108,6 +108,7 @@ int main(int argc, char *argv[])
     if (!hata)
         uyu_ms(sis.calisma_suresi * 1000);
 
+    // süre doldu, herkese dur diyoruz
     atomic_store(&sis.dur, 1);
     double sure = zaman_ms() / 1000.0;
     for (int i = 0; i < TAMPON_SAYISI; i++)

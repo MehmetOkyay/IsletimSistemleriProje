@@ -6,6 +6,8 @@
 
 #define KONTROL_MS 50
 
+// bekleyen biri yakında devam edebilir mi diye bakıyoruz
+// ilerler dizisi o ana kadar kurtulabileceğini bildiklerimiz
 static int devam_edebilir(int i, const int *ilerler)
 {
     IsParcacigi *ip = &sis.is[i];
@@ -22,12 +24,14 @@ static int devam_edebilir(int i, const int *ilerler)
     if (ip->durum == DOLU_BEKLIYOR) {
         if (sis.adet_kopya[h] < sis.tampon[h].boyut)
             return 1;
+        // o tampondan alan birisi çalışabiliyorsa yer açılır
         for (int j = 0; j < sis.is_sayisi; j++)
             if (sis.is[j].giris == h && ilerler[j])
                 return 1;
         return 0;
     }
 
+    // boş bekliyor
     if (sis.adet_kopya[h] > 0)
         return 1;
     for (int j = 0; j < sis.is_sayisi; j++)
@@ -36,6 +40,7 @@ static int devam_edebilir(int i, const int *ilerler)
     return 0;
 }
 
+// wait for grafiğinde kilit sahiplerini takip edip döngüyü yazdırır
 static void dongu_yazdir(int ilk)
 {
     int gorulen[MAX_IS] = {0};
@@ -97,6 +102,7 @@ void *kilitlenme_izle(void *arg)
             }
         }
 
+        // iki kontrolde de aynı beklemede takılı kaldıysa gerçekten kilitlenmiş say
         int takilan[MAX_IS];
         int n = 0;
         int yeni = 0;
@@ -116,6 +122,7 @@ void *kilitlenme_izle(void *arg)
             onceki[i] = sis.is[i].bekleme_no;
         }
 
+        // kurban hala elindekini bırakmadıysa aynı kilitlenmeyi tekrar sayma
         for (int k = 0; k < n; k++)
             if (sis.is[takilan[k]].kurban)
                 yeni = 0;
@@ -131,6 +138,7 @@ void *kilitlenme_izle(void *arg)
                 bildirilen[i] = sis.is[i].bekleme_no;
                 bekleyeni_yazdir(i);
 
+                // kurban elinde kilit olan biri olmalı yoksa bir işe yaramıyor o yoksa dolu tamponda bekleyen seçilir
                 if (sis.is[i].durum == KILIT_BEKLIYOR &&
                     sis.kilit_sahibi[sis.is[i].giris] == i)
                     kurban = i;
@@ -151,6 +159,7 @@ void *kilitlenme_izle(void *arg)
             }
         }
 
+        // arada bir kaç kişi bloke onu da gösterelim
         if (zaman_ms() - son_ozet >= 5000) {
             son_ozet = zaman_ms();
             kaydet("izleme: bloke iş parçacığı %d, kilit çekişmesi %ld, kilitlenme %ld",
