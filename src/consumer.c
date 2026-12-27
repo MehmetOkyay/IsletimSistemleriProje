@@ -5,6 +5,7 @@
 #include "isler.h"
 #include "common/utils.h"
 
+// taşıma kilidini bırakır, önce sahiplik kaydı silinir
 static void kilit_birak(int tno, IsParcacigi *ip)
 {
     pthread_mutex_lock(&sis.durum_kilidi);
@@ -23,6 +24,7 @@ static int kilit_al(int tno, IsParcacigi *ip)
     double basla = 0;
     int sonuc = 0;
 
+    // kilit boşsa hemen alınır, doluysa bekleme durumuna geçilir
     if (pthread_mutex_trylock(m) != 0) {
         bekledi = 1;
         basla = zaman_ms();
@@ -37,6 +39,7 @@ static int kilit_al(int tno, IsParcacigi *ip)
                 sonuc = -1;
                 break;
             }
+            // sonsuza kadar beklememek için süreli kilit istiyoruz
             struct timespec son = ileri_zaman(10);
             int r = pthread_mutex_timedlock(m, &son);
             if (r == 0)
@@ -48,6 +51,7 @@ static int kilit_al(int tno, IsParcacigi *ip)
         }
     }
 
+    // kilidi alan kendini sahip olarak yazar, izleyici buradan okur
     if (sonuc == 0) {
         pthread_mutex_lock(&sis.durum_kilidi);
         sis.kilit_sahibi[tno] = ip->no;
@@ -63,7 +67,7 @@ static int kilit_al(int tno, IsParcacigi *ip)
     return sonuc;
 }
 
-// A dan B ye taşıyan önce A yı sonra B yi kilitler, B den A ya taşıyan tam tersi
+// A dan B ye taşıyan önce A yı sonra B yi kilitler, B den A ya taşıyan tam tersini
 static void ortak_guncelle(IsParcacigi *ip, unsigned int *tohum)
 {
     while (!atomic_load(&sis.dur)) {
@@ -88,6 +92,8 @@ static void ortak_guncelle(IsParcacigi *ip, unsigned int *tohum)
     }
 }
 
+// tüketici tampondan alır ve işler
+// çıkış tamponu varsa sonucu oraya koyar
 void *tuketici(void *arg)
 {
     IsParcacigi *ip = arg;
@@ -95,14 +101,17 @@ void *tuketici(void *arg)
     Oge oge;
 
     while (!atomic_load(&sis.dur)) {
+        // tampon boşsa burada veri gelene kadar beklenir
         if (tampon_al(ip->giris, &oge, ip) != 0)
             break;
 
         uyu_ms(ip->sure_ms);   // hesaplama yapıyormuş gibi
 
+        // sadece tüketenler başa döner
         if (ip->cikis < 0)
             continue;
 
+        // bu kısım yalnız kilitlenme deneyinde çalışır
         if (sis.kilitli_mod && ip->cikis != ip->giris)
             ortak_guncelle(ip, &tohum);
 

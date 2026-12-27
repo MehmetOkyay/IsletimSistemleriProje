@@ -4,8 +4,10 @@
 #include <ctype.h>
 #include "config.h"
 
+// süresi yazılmayan iş parçacığı için ms cinsinden değer
 #define VARSAYILAN_SURE 10
 
+// A için 0, B için 1, başka bir şey gelirse -1
 static int tampon_no(const char *s)
 {
     if (strcmp(s, "A") == 0) return 0;
@@ -61,6 +63,7 @@ static int baglanti_oku(Ayar *a, char *satir)
     if (parca || n < 2) return -1;
 
     IsParcacigi *ip;
+    // sağ tarafta tampon varsa üretici, yoksa tüketici
     if (n == 2 && tampon_no(p[1]) >= 0) {
         ip = is_bul(a, p[0]);
         if (!ip) return -1;
@@ -80,6 +83,7 @@ static int baglanti_oku(Ayar *a, char *satir)
     return 0;
 }
 
+// ayar dosyasını okuyup yapıyı doldurur, hata varsa -1 döner
 int ayar_oku(const char *dosya, Ayar *a)
 {
     FILE *f = fopen(dosya, "r");
@@ -95,6 +99,7 @@ int ayar_oku(const char *dosya, Ayar *a)
     int satir_no = 0;
     int hata = 0;
 
+    // dosya satır satır okunuyor
     while (fgets(satir, sizeof(satir), f)) {
         satir_no++;
         temizle(satir);
@@ -129,6 +134,7 @@ int ayar_oku(const char *dosya, Ayar *a)
     }
     fclose(f);
 
+    // okuma bitti, şimdi eksik bir şey var mı bakıyoruz
     if (a->is_sayisi < 3) {
         fprintf(stderr, "en az 3 iş parçacığı olmalı\n");
         return -1;
@@ -156,6 +162,7 @@ int ayar_oku(const char *dosya, Ayar *a)
     return 0;
 }
 
+// okunan ayarları ekrana yazar, kontrol için
 void ayar_yazdir(const Ayar *a)
 {
     printf("Tampon A: %d, Tampon B: %d, süre: %d sn, kilitli mod: %d\n",

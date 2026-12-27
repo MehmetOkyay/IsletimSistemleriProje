@@ -3,6 +3,7 @@
 #include "buffer.h"
 #include "common/utils.h"
 
+// tamponu kurar, kilit ve koşul değişkenlerini hazırlar
 int tampon_kur(Tampon *t, char ad, int boyut)
 {
     t->ad = ad;
@@ -23,6 +24,7 @@ int tampon_kur(Tampon *t, char ad, int boyut)
         }
     }
 
+    // her tamponun kilidi ve koşul değişkenleri ayrı
     pthread_mutex_init(&t->kilit, NULL);
     pthread_mutex_init(&t->tasima_kilidi, NULL);
     pthread_cond_init(&t->dolu_degil, NULL);
@@ -30,6 +32,7 @@ int tampon_kur(Tampon *t, char ad, int boyut)
     return 0;
 }
 
+// ayrılan belleği ve kilitleri geri verir
 void tampon_yoket(Tampon *t)
 {
     free(t->veri);
@@ -40,6 +43,7 @@ void tampon_yoket(Tampon *t)
 }
 
 
+// program biterken bekleyenlerin hepsini uyandırır
 void tampon_uyandir(Tampon *t)
 {
     pthread_mutex_lock(&t->kilit);
@@ -48,6 +52,7 @@ void tampon_uyandir(Tampon *t)
     pthread_mutex_unlock(&t->kilit);
 }
 
+// izleyici görebilsin diye öge sayısının kopyasını günceller
 static void adet_bildir(int tno)
 {
     pthread_mutex_lock(&sis.durum_kilidi);
@@ -55,6 +60,7 @@ static void adet_bildir(int tno)
     pthread_mutex_unlock(&sis.durum_kilidi);
 }
 
+// tamponun sonuna öge ekler, yer yoksa bekler
 int tampon_ekle(int tno, Oge oge, IsParcacigi *ip)
 {
     Tampon *t = &sis.tampon[tno];
@@ -90,6 +96,7 @@ int tampon_ekle(int tno, Oge oge, IsParcacigi *ip)
     if (atomic_load(&sis.dur))
         sonuc = -1;
 
+    // dairesel dizi olduğu için son indis başa sarar
     if (sonuc == 0) {
         oge.giris_zamani = zaman_ms();
         t->veri[t->son] = oge;
@@ -107,6 +114,7 @@ int tampon_ekle(int tno, Oge oge, IsParcacigi *ip)
     return sonuc;
 }
 
+// tamponun başındaki öğeyi alır, veri yoksa bekler
 int tampon_al(int tno, Oge *oge, IsParcacigi *ip)
 {
     Tampon *t = &sis.tampon[tno];
@@ -116,6 +124,7 @@ int tampon_al(int tno, Oge *oge, IsParcacigi *ip)
     pthread_mutex_lock(&t->kilit);
     kaydet("%s, %c tampon kilidini aldı", ip->ad, t->ad);
 
+    // boşsa bekliyoruz, uyanınca koşulu tekrar kontrol ediyoruz
     while (t->adet == 0 && !atomic_load(&sis.dur)) {
         if (!bekledi) {
             bekledi = 1;
@@ -138,6 +147,7 @@ int tampon_al(int tno, Oge *oge, IsParcacigi *ip)
         return -1;
     }
 
+    // en eski öğe alınır ve ne kadar beklediği hesaba eklenir
     *oge = t->veri[t->bas];
     t->bas = (t->bas + 1) % t->boyut;
     t->adet--;

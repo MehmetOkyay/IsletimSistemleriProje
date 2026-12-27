@@ -4,6 +4,7 @@
 #include "isler.h"
 #include "common/utils.h"
 
+// izleyicinin kaç ms de bir bakacağı
 #define KONTROL_MS 50
 
 // bekleyen biri yakında devam edebilir mi diye bakıyoruz
@@ -59,6 +60,7 @@ static void dongu_yazdir(int ilk)
     }
 }
 
+// takılan iş parçacığının neyi beklediğini yazar
 static void bekleyeni_yazdir(int i)
 {
     IsParcacigi *ip = &sis.is[i];
@@ -75,9 +77,11 @@ static void bekleyeni_yazdir(int i)
     }
 }
 
+// izleyici iş parçacığı, kilitlenmeyi arar ve çözer
 void *kilitlenme_izle(void *arg)
 {
     (void)arg;
+    // önceki kontrolde takılı görülenlerin bekleme numarası
     long onceki[MAX_IS];
     long bildirilen[MAX_IS];
     double son_ozet = 0;
@@ -88,8 +92,10 @@ void *kilitlenme_izle(void *arg)
     while (!atomic_load(&sis.dur)) {
         uyu_ms(KONTROL_MS);
 
+        // tabloya bakarken kimse değiştirmesin
         pthread_mutex_lock(&sis.durum_kilidi);
 
+        // yeni ilerleyebilen çıkmayana kadar tekrar tarıyoruz
         int ilerler[MAX_IS] = {0};
         int degisti = 1;
         while (degisti) {
@@ -127,6 +133,7 @@ void *kilitlenme_izle(void *arg)
             if (sis.is[takilan[k]].kurban)
                 yeni = 0;
 
+        // yeni bir kilitlenme bulunduysa sayacı artır ve bildir
         if (yeni) {
             int kurban = -1;
 
@@ -153,6 +160,7 @@ void *kilitlenme_izle(void *arg)
                 }
             }
 
+            // kurban işareti görünce elindekini bırakacak
             if (kurban >= 0) {
                 sis.is[kurban].kurban = 1;
                 kaydet("çözüm için kurban seçildi: %s", sis.is[kurban].ad);

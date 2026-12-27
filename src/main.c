@@ -9,6 +9,7 @@
 
 Sistem sis;
 
+// süre bitince her iş parçacığının ve tamponların ölçümlerini yazar
 static void sonuclari_yazdir(double sure_sn)
 {
     long uretilen = 0, tuketilen = 0, dusurulen = 0, bloke_sayisi = 0, cikan = 0;
@@ -18,6 +19,7 @@ static void sonuclari_yazdir(double sure_sn)
     printf("%-5s %-9s %-9s %-9s %-13s %s\n",
            "ad", "koyulan", "alinan", "birakilan", "bloke(ms)", "ort bloke(ms)");
 
+    // önce iş parçacığı başına değerler ve toplamlar
     for (int i = 0; i < sis.is_sayisi; i++) {
         IsParcacigi *ip = &sis.is[i];
         printf("%-5s %-9ld %-9ld %-9ld %-13.1f %.2f\n", ip->ad, ip->uretilen,
@@ -30,6 +32,7 @@ static void sonuclari_yazdir(double sure_sn)
         bloke_sayisi += ip->bloke_sayisi;
     }
 
+    // tamponlar kuruluyor, kilitlerin başta sahibi yok
     for (int i = 0; i < TAMPON_SAYISI; i++) {
         Tampon *t = &sis.tampon[i];
         if (t->boyut <= 0) continue;
@@ -40,6 +43,7 @@ static void sonuclari_yazdir(double sure_sn)
                t->cikan ? t->bekleme_toplam / t->cikan : 0.0);
     }
 
+    // işlemci süresini işletim sisteminden alıyoruz
     struct rusage r;
     getrusage(RUSAGE_SELF, &r);
     double cpu = r.ru_utime.tv_sec + r.ru_stime.tv_sec +
@@ -59,6 +63,7 @@ static void sonuclari_yazdir(double sure_sn)
            sis.kilitlenme_sayisi, sis.kilitlenme_sayisi * 60.0 / sure_sn);
 }
 
+// program ayar dosyasının adını parametre olarak alır
 int main(int argc, char *argv[])
 {
     if (argc != 2) {
@@ -66,6 +71,7 @@ int main(int argc, char *argv[])
         return 1;
     }
 
+    // ayar dosyası okunamazsa devam etmiyoruz
     static Ayar ayar;
     if (ayar_oku(argv[1], &ayar) != 0)
         return 1;
@@ -78,6 +84,7 @@ int main(int argc, char *argv[])
         sis.kilit_sahibi[i] = -1;
     }
 
+    // okunan ayarlar ortak yapıya aktarılıyor
     pthread_mutex_init(&sis.durum_kilidi, NULL);
     sis.is_sayisi = ayar.is_sayisi;
     sis.calisma_suresi = ayar.calisma_suresi;
@@ -86,6 +93,7 @@ int main(int argc, char *argv[])
     atomic_store(&sis.dur, 0);
     zaman_baslat();
 
+    // önce izleyici sonra üretici ve tüketiciler açılır
     pthread_t izleyici;
     int acilan = 0;
     int hata = 0;
@@ -105,6 +113,7 @@ int main(int argc, char *argv[])
         acilan++;
     }
 
+    // ana iş parçacığı çalışma süresi boyunca uyur
     if (!hata)
         uyu_ms(sis.calisma_suresi * 1000);
 
@@ -114,10 +123,12 @@ int main(int argc, char *argv[])
     for (int i = 0; i < TAMPON_SAYISI; i++)
         tampon_uyandir(&sis.tampon[i]);
 
+    // hepsinin bitmesini bekliyoruz
     for (int i = 0; i < acilan; i++)
         pthread_join(sis.is[i].tid, NULL);
     pthread_join(izleyici, NULL);
 
+    // sonuçlar yazılıp kaynaklar geri veriliyor
     sonuclari_yazdir(sure);
 
     for (int i = 0; i < TAMPON_SAYISI; i++)
